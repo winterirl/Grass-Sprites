@@ -22,6 +22,7 @@ namespace GrassSprites {
         public static GrassSpritesRuntime Instance { get; private set; }
 
         private VegetationRenderSystem m_VegetationRenderSystem;
+        private bool m_EnabledVegetationSystem;
         private TerrainSystem m_TerrainSystem;
         private ToolSystem m_ToolSystem;
         private DefaultToolSystem m_DefaultToolSystem;
@@ -112,6 +113,7 @@ namespace GrassSprites {
             // Enabling it here makes the feature self-contained instead of relying on the hidden/dev toggle.
             if (m_VegetationRenderSystem != null && !m_VegetationRenderSystem.Enabled) {
                 m_VegetationRenderSystem.Enabled = true;
+                m_EnabledVegetationSystem = true;
                 Mod.log.Info("Enabled vanilla VegetationRenderSystem for GrassSprites.");
             }
 
@@ -134,8 +136,10 @@ namespace GrassSprites {
         }
 
         private void DisableVanillaFoliageSystemIfActive() {
-            if (m_VegetationRenderSystem != null && m_VegetationRenderSystem.Enabled) {
+            // Leave it alone if another mod or the developer menu enabled it.
+            if (m_EnabledVegetationSystem && m_VegetationRenderSystem != null && m_VegetationRenderSystem.Enabled) {
                 m_VegetationRenderSystem.Enabled = false;
+                m_EnabledVegetationSystem = false;
                 Mod.log.Info("Disabled vanilla VegetationRenderSystem because Grass Sprites is disabled.");
             }
         }
