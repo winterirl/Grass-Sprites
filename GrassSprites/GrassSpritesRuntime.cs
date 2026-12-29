@@ -623,8 +623,7 @@ namespace GrassSprites {
 
             if (now - m_PendingMaskAutoLoadStartTime >= kMaskAutoLoadRetrySeconds) {
                 m_PendingMaskAutoLoad = false;
-                EnsureUserMask(resetToEmpty: true);
-                Mod.log.Info($"GrassSprites found no compatible foliage mask for exact save id {m_CurrentSaveId} after retrying; starting empty.");
+                Mod.log.Info($"GrassSprites found no compatible foliage mask for exact save id {m_CurrentSaveId} after retrying; keeping the current mask.");
             }
         }
 
